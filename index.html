@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Who Wants to Be a Millionaire? — Tech Edition</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="game-container">
+    <!-- Header -->
+    <header class="game-header">
+      <h1 class="title">
+        <span class="title-main">WHO WANTS TO BE</span>
+        <span class="title-accent">A MILLIONAIRE?</span>
+        <span class="title-sub">TECH EDITION</span>
+      </h1>
+      <div class="header-glow"></div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="game-main">
+      <!-- Prize Ladder -->
+      <aside class="prize-ladder" role="complementary" aria-label="Prize ladder">
+        <div class="ladder-header">
+          <h2>PRIZE LADDER</h2>
+        </div>
+        <ul id="prizes" class="prize-list" role="list"></ul>
+      </aside>
+
+      <!-- Game Panel -->
+      <section class="game-panel" role="main">
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <div class="status-item">
+            <span class="status-label">QUESTION</span>
+            <span class="status-value" id="qnum">1</span>
+            <span class="status-divider">/</span>
+            <span class="status-value">15</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">CURRENT PRIZE</span>
+            <span class="status-value prize-amount" id="currentPrize">$0</span>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card" id="card" role="region" aria-label="Question card">
+          <!-- Timer -->
+          <div class="timer-wrapper" id="timer-container" aria-label="Time remaining">
+            <svg class="timer-svg" width="80" height="80" viewBox="0 0 80 80">
+              <circle class="timer-bg" cx="40" cy="40" r="35" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="6"/>
+              <circle class="timer-ring" id="timer-ring" cx="40" cy="40" r="35" fill="none" stroke="#00ffff" stroke-width="6" 
+                      stroke-dasharray="219.91" stroke-dashoffset="0" transform="rotate(-90 40 40)" 
+                      stroke-linecap="round" filter="url(#glow)"/>
+              <defs>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <text class="timer-text" id="timer-text" x="40" y="48" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">12</text>
+            </svg>
+          </div>
+
+          <!-- Question -->
+          <div class="question-wrapper">
+            <div class="question-label">QUESTION</div>
+            <div class="question-text" id="question">Click START to begin your journey to a million dollars!</div>
+          </div>
+
+          <!-- Answer Choices -->
+          <div class="choices-grid" id="choices" role="group" aria-label="Answer choices">
+            <button class="choice-btn" data-index="0" data-letter="A">
+              <span class="choice-letter">A</span>
+              <span class="choice-text"></span>
+            </button>
+            <button class="choice-btn" data-index="1" data-letter="B">
+              <span class="choice-letter">B</span>
+              <span class="choice-text"></span>
+            </button>
+            <button class="choice-btn" data-index="2" data-letter="C">
+              <span class="choice-letter">C</span>
+              <span class="choice-text"></span>
+            </button>
+            <button class="choice-btn" data-index="3" data-letter="D">
+              <span class="choice-letter">D</span>
+              <span class="choice-text"></span>
+            </button>
+          </div>
+
+          <!-- Controls -->
+          <div class="controls-row">
+            <button class="btn-primary" id="start">
+              <span class="btn-text">START GAME</span>
+              <span class="btn-glow"></span>
+            </button>
+            <button class="btn-secondary" id="walk">
+              <span class="btn-text">WALK AWAY</span>
+            </button>
+          </div>
+
+          <!-- Lifelines -->
+          <div class="lifelines-row" role="group" aria-label="Lifelines">
+            <button class="lifeline-btn" id="fifty" data-lifeline="fifty">
+              <span class="lifeline-icon">50:50</span>
+              <span class="lifeline-label">50:50</span>
+            </button>
+            <button class="lifeline-btn" id="audience" data-lifeline="audience">
+              <span class="lifeline-icon">👥</span>
+              <span class="lifeline-label">AUDIENCE</span>
+            </button>
+            <button class="lifeline-btn" id="phone" data-lifeline="phone">
+              <span class="lifeline-icon">📞</span>
+              <span class="lifeline-label">PHONE</span>
+            </button>
+          </div>
+
+          <!-- Feedback -->
+          <div class="feedback-area" id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+          <div class="info-section">
+            <h3 class="info-title">HOW TO PLAY</h3>
+            <ul class="info-list">
+              <li>Answer 15 technology questions</li>
+              <li>12 seconds per question</li>
+              <li>Use lifelines wisely</li>
+              <li>Reach $1,000,000!</li>
+            </ul>
+          </div>
+          <div class="info-section">
+            <div class="best-score">
+              <span class="best-label">BEST SCORE</span>
+              <span class="best-value" id="bestPrize">$0</span>
+            </div>
+          </div>
+          <div class="info-section">
+            <button class="btn-toggle" id="musicToggle">
+              <span class="toggle-icon">🎵</span>
+              <span class="toggle-text">MUSIC: ON</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
